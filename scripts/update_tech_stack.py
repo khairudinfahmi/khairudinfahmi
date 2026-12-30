@@ -1,3 +1,4 @@
+import math
 import os
 import re
 import urllib.request
@@ -9,7 +10,7 @@ import shutil
 username = "khairudinfahmi"
 github_token = os.environ.get("GITHUB_TOKEN")
 
-# Fallback ke GitHub CLI token jika dijalankan secara lokal dan env GITHUB_TOKEN tidak ada
+# Fall back to GitHub CLI token when running locally without GITHUB_TOKEN
 if not github_token and shutil.which("gh"):
     try:
         res = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, check=True)
@@ -90,7 +91,7 @@ def fetch_languages():
     req.add_header("User-Agent", "antigravity-readme-updater")
     
     try:
-        with urllib.request.urlopen(req) as response:
+        with urllib.request.urlopen(req, timeout=15) as response:
             repos = json.loads(response.read().decode())
     except Exception as e:
         print(f"Error fetching repos: {e}")
@@ -101,7 +102,7 @@ def fetch_languages():
                 public_url = f"https://api.github.com/users/{username}/repos?per_page=100"
                 req_fallback = urllib.request.Request(public_url)
                 req_fallback.add_header("User-Agent", "antigravity-readme-updater")
-                with urllib.request.urlopen(req_fallback) as response:
+                with urllib.request.urlopen(req_fallback, timeout=15) as response:
                     repos = json.loads(response.read().decode())
             except Exception as fe:
                 print(f"Fallback failed: {fe}")
@@ -121,7 +122,7 @@ def fetch_languages():
             lang_req.add_header("Authorization", f"Bearer {github_token}")
         lang_req.add_header("User-Agent", "antigravity-readme-updater")
         try:
-            with urllib.request.urlopen(lang_req) as response:
+            with urllib.request.urlopen(lang_req, timeout=15) as response:
                 repo_langs = json.loads(response.read().decode())
                 for lang in repo_langs.keys():
                     languages.add(lang.lower())
@@ -129,6 +130,13 @@ def fetch_languages():
             print(f"Error fetching languages for {repo_name}: {e}")
             
     return list(languages)
+
+def compute_perline(count):
+    if count <= 9:
+        return max(count, 1)
+    if count <= 18:
+        return math.ceil(count / 2)
+    return min(10, math.ceil(count / 3))
 
 def main():
     readme_path = "README.md"
@@ -158,7 +166,8 @@ def main():
     sorted_icons = sorted(list(icons))
     icons_str = ",".join(sorted_icons)
     icons_str_encoded = "%2C".join(sorted_icons)
-    print(f"Final Tech Stack Icons: {icons_str}")
+    perline = compute_perline(len(sorted_icons))
+    print(f"Final Tech Stack Icons ({len(sorted_icons)}, perline={perline}): {icons_str}")
     
     pattern = r"<!-- TECH-STACK-LIST:START -->.*?<!-- TECH-STACK-LIST:END -->"
     if not re.search(pattern, content, flags=re.DOTALL):
@@ -170,9 +179,9 @@ def main():
         f'<p align="center">\n'
         f'  <a href="https://skillicons.dev">\n'
         f'    <picture>\n'
-        f'      <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i={icons_str_encoded}&perline=8&theme=dark" />\n'
-        f'      <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i={icons_str_encoded}&perline=8&theme=light" />\n'
-        f'      <img src="https://skillicons.dev/icons?i={icons_str}&perline=8&theme=dark" alt="Fahmi\'s Tech Stack" />\n'
+        f'      <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i={icons_str_encoded}&perline={perline}&theme=dark" />\n'
+        f'      <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i={icons_str_encoded}&perline={perline}&theme=light" />\n'
+        f'      <img src="https://skillicons.dev/icons?i={icons_str}&perline={perline}&theme=dark" alt="Fahmi\'s Tech Stack" />\n'
         f'    </picture>\n'
         f'  </a>\n'
         f'</p>\n'

@@ -200,7 +200,7 @@ def main():
     icons_str = ",".join(sorted_icons)
     icons_str_encoded = "%2C".join(sorted_icons)
     perline = compute_perline(len(sorted_icons))
-    alt_text = "Fahmi Khairudin tech stack: " + ", ".join(
+    alt_text = "Tech stack: " + ", ".join(
         ICON_LABELS.get(icon, icon.capitalize()) for icon in sorted_icons
     )
     print(f"Final Tech Stack Icons ({len(sorted_icons)}, perline={perline}): {icons_str}")

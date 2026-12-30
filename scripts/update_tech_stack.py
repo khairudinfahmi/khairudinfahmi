@@ -60,17 +60,34 @@ SYSADMIN_TOOLS = [
     "vscode",
 ]
 
+CORE_STACK = [
+    "cloudflare",
+    "express",
+    "flask",
+    "githubactions",
+    "nodejs",
+    "postgres",
+    "react",
+    "sqlite",
+    "tailwind",
+    "vite",
+]
+
 ICON_LABELS = {
     "astro": "Astro",
     "bash": "Bash",
     "c": "C",
+    "cloudflare": "Cloudflare",
     "cpp": "C++",
     "cs": "C#",
     "css": "CSS",
     "dart": "Dart",
     "docker": "Docker",
+    "express": "Express.js",
+    "flask": "Flask",
     "git": "Git",
     "github": "GitHub",
+    "githubactions": "GitHub Actions",
     "go": "Go",
     "html": "HTML",
     "java": "Java",
@@ -80,14 +97,18 @@ ICON_LABELS = {
     "linux": "Linux",
     "mysql": "MySQL",
     "nginx": "Nginx",
+    "nodejs": "Node.js",
     "php": "PHP",
+    "postgres": "PostgreSQL",
     "powershell": "PowerShell",
     "python": "Python",
     "react": "React",
     "rust": "Rust",
+    "sqlite": "SQLite",
     "svelte": "Svelte",
     "tailwind": "Tailwind CSS",
     "ts": "TypeScript",
+    "vite": "Vite",
     "vscode": "VS Code",
     "vue": "Vue",
     "windows": "Windows",
@@ -184,7 +205,7 @@ def main():
     detected_langs = fetch_languages()
     print(f"Detected languages on GitHub: {detected_langs}")
     
-    icons = set(SYSADMIN_TOOLS)
+    icons = set(SYSADMIN_TOOLS) | set(CORE_STACK)
     icons.update(existing_icons)
     
     for lang in detected_langs:

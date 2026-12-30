@@ -17,9 +17,9 @@ Day to day, a lot of my time goes into writing PowerShell and Python scripts or 
 | Area | What I actually touch |
 | :--- | :--- |
 | **Infra & SysAdmin** | Linux, Windows 10/11, Windows Server, Proxmox, Docker, Nginx, LAN & print troubleshooting |
-| **Automation** | PowerShell, Python, and Bash scripts for ops workflows, format conversion, and batch tasks |
-| **Internal Web Apps** | TypeScript, JavaScript, PHP, Laravel, MySQL, and Astro for dashboards, portals, and storefronts |
-| **Open Source** | Maintaining [WindowsPrinterSharingFix](https://github.com/khairudinfahmi/WindowsPrinterSharingFix) for Windows network printer sharing issues |
+| **Automation** | PowerShell, Python, Bash, Selenium, Pandas, and Flask for ops workflows, data converters, and batch tasks |
+| **Web & Cloud** | React, TypeScript, Vite, Tailwind CSS, Node.js, Express, PHP, Laravel, PostgreSQL, SQLite, MySQL, Cloudflare R2 |
+| **Open Source** | Maintaining [WindowsPrinterSharingFix](https://github.com/khairudinfahmi/WindowsPrinterSharingFix) (PowerShell, GitHub Actions, GitHub Pages) |
 
 ---
 
@@ -49,7 +49,7 @@ An open-source PowerShell utility I maintain for diagnosing and fixing Windows n
 
 ### clivia.id
 
-Outside of IT work, my partner and I run [clivia.id](https://clivia.id), a handmade crochet shop in Bandung making amigurumi dolls, yarn bouquets, and keychains. I built and look after the web storefront and product catalog to keep orders organized.
+Outside of IT work, my partner and I run [clivia.id](https://clivia.id), a handmade crochet shop in Bandung making amigurumi dolls, yarn bouquets, and keychains. I built and maintain the storefront and product catalog with React, TypeScript, Node.js, PostgreSQL, and Cloudflare R2.
 
 <p align="center">
   <a href="https://clivia.id">
@@ -69,9 +69,9 @@ Outside of IT work, my partner and I run [clivia.id](https://clivia.id), a handm
 <p align="center">
   <a href="https://skillicons.dev">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=astro%2Cbash%2Ccss%2Cdocker%2Cgit%2Cgithub%2Chtml%2Cjs%2Claravel%2Clinux%2Cmysql%2Cnginx%2Cphp%2Cpowershell%2Cpython%2Cts%2Cvscode%2Cwindows&perline=9&theme=dark" />
-      <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=astro%2Cbash%2Ccss%2Cdocker%2Cgit%2Cgithub%2Chtml%2Cjs%2Claravel%2Clinux%2Cmysql%2Cnginx%2Cphp%2Cpowershell%2Cpython%2Cts%2Cvscode%2Cwindows&perline=9&theme=light" />
-      <img src="https://skillicons.dev/icons?i=astro,bash,css,docker,git,github,html,js,laravel,linux,mysql,nginx,php,powershell,python,ts,vscode,windows&perline=9&theme=dark" alt="Tech stack: Astro, Bash, CSS, Docker, Git, GitHub, HTML, JavaScript, Laravel, Linux, MySQL, Nginx, PHP, PowerShell, Python, TypeScript, VS Code, Windows" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=astro%2Cbash%2Ccloudflare%2Ccss%2Cdocker%2Cexpress%2Cflask%2Cgit%2Cgithub%2Cgithubactions%2Chtml%2Cjs%2Claravel%2Clinux%2Cmysql%2Cnginx%2Cnodejs%2Cphp%2Cpostgres%2Cpowershell%2Cpython%2Creact%2Csqlite%2Ctailwind%2Cts%2Cvite%2Cvscode%2Cwindows&perline=10&theme=dark" />
+      <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=astro%2Cbash%2Ccloudflare%2Ccss%2Cdocker%2Cexpress%2Cflask%2Cgit%2Cgithub%2Cgithubactions%2Chtml%2Cjs%2Claravel%2Clinux%2Cmysql%2Cnginx%2Cnodejs%2Cphp%2Cpostgres%2Cpowershell%2Cpython%2Creact%2Csqlite%2Ctailwind%2Cts%2Cvite%2Cvscode%2Cwindows&perline=10&theme=light" />
+      <img src="https://skillicons.dev/icons?i=astro,bash,cloudflare,css,docker,express,flask,git,github,githubactions,html,js,laravel,linux,mysql,nginx,nodejs,php,postgres,powershell,python,react,sqlite,tailwind,ts,vite,vscode,windows&perline=10&theme=dark" alt="Tech stack: Astro, Bash, Cloudflare, CSS, Docker, Express.js, Flask, Git, GitHub, GitHub Actions, HTML, JavaScript, Laravel, Linux, MySQL, Nginx, Node.js, PHP, PostgreSQL, PowerShell, Python, React, SQLite, Tailwind CSS, TypeScript, Vite, VS Code, Windows" />
     </picture>
   </a>
 </p>

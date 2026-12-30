@@ -60,6 +60,39 @@ SYSADMIN_TOOLS = [
     "vscode",
 ]
 
+ICON_LABELS = {
+    "astro": "Astro",
+    "bash": "Bash",
+    "c": "C",
+    "cpp": "C++",
+    "cs": "C#",
+    "css": "CSS",
+    "dart": "Dart",
+    "docker": "Docker",
+    "git": "Git",
+    "github": "GitHub",
+    "go": "Go",
+    "html": "HTML",
+    "java": "Java",
+    "js": "JavaScript",
+    "kotlin": "Kotlin",
+    "laravel": "Laravel",
+    "linux": "Linux",
+    "mysql": "MySQL",
+    "nginx": "Nginx",
+    "php": "PHP",
+    "powershell": "PowerShell",
+    "python": "Python",
+    "react": "React",
+    "rust": "Rust",
+    "svelte": "Svelte",
+    "tailwind": "Tailwind CSS",
+    "ts": "TypeScript",
+    "vscode": "VS Code",
+    "vue": "Vue",
+    "windows": "Windows",
+}
+
 def get_existing_icons(readme_content):
     match = re.search(r"https://skillicons.dev/icons\?i=([a-zA-Z0-9,%]+)", readme_content)
     if match:
@@ -167,6 +200,9 @@ def main():
     icons_str = ",".join(sorted_icons)
     icons_str_encoded = "%2C".join(sorted_icons)
     perline = compute_perline(len(sorted_icons))
+    alt_text = "Fahmi Khairudin tech stack: " + ", ".join(
+        ICON_LABELS.get(icon, icon.capitalize()) for icon in sorted_icons
+    )
     print(f"Final Tech Stack Icons ({len(sorted_icons)}, perline={perline}): {icons_str}")
     
     pattern = r"<!-- TECH-STACK-LIST:START -->.*?<!-- TECH-STACK-LIST:END -->"
@@ -181,7 +217,7 @@ def main():
         f'    <picture>\n'
         f'      <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i={icons_str_encoded}&perline={perline}&theme=dark" />\n'
         f'      <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i={icons_str_encoded}&perline={perline}&theme=light" />\n'
-        f'      <img src="https://skillicons.dev/icons?i={icons_str}&perline={perline}&theme=dark" alt="Fahmi\'s Tech Stack" />\n'
+        f'      <img src="https://skillicons.dev/icons?i={icons_str}&perline={perline}&theme=dark" alt="{alt_text}" />\n'
         f'    </picture>\n'
         f'  </a>\n'
         f'</p>\n'
